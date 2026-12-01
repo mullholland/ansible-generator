@@ -142,7 +142,7 @@ install_dependencies() {
 
 activate_venv() {
 	if [ -f "$VENV_DIR/bin/activate" ]; then
-		# shellcheck disable=SC1090
+		# shellcheck disable=SC1090,SC1091
 		source "$VENV_DIR/bin/activate"
 		echo "[ok] venv activated: $VENV_DIR"
 		return 0
@@ -230,7 +230,7 @@ main() {
 
 	# Activate venv if available so molecule/ansible are on PATH
 	if [ -f "$VENV_DIR/bin/activate" ]; then
-		# shellcheck disable=SC1090
+		# shellcheck disable=SC1090,SC1091
 		source "$VENV_DIR/bin/activate"
 		echo "[ok] venv activated: $VENV_DIR"
 	fi
